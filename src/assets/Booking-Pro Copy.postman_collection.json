@@ -1,0 +1,3217 @@
+{
+  "info": {
+    "_postman_id": "2bdb29fb-923c-45be-af38-18d8f5d60d53",
+    "name": "Booking-Pro Copy",
+    "description": "# 📄 Get started here\n\nThis template contains a boilerplate for documentation that you can quickly customize and reuse.\n\n## 🔖 How to use this template\n\n- Replace the content given brackets (()) with your API's details.\n- Tips are formatted in `codespan` - feel free to read and remove them.\n    \n\n---\n\n`Start with a brief overview of what your API offers.`\n\nThe ((product name)) provides many API products, tools, and resources that enable you to ((add product value here)).\n\n`You can also list the APIs you offer, link to the relevant pages, or do both in this section.`\n\n## **Getting started guide**\n\n`List the steps or points required to start using your APIs. Make sure to cover everything required to reach success with your API as quickly as possible.`\n\nTo start using the ((add APIs here)), you need to -\n\n`The points given below are from The Postman API's documentation. You can reference it to write your own getting started guide.`\n\n- You must use a valid API Key to send requests to the API endpoints. You can get your API key from Postman's [integrations dashboard](https://go.postman.co/settings/me/api-keys).\n- The API has [rate and usage limits](https://postman.postman.co/workspace/Collection-Templates~6311738d-2e70-441f-ae12-78caf078c5b7/collection/22517504-e9c28f47-1253-44af-a2f3-20dce4da1f18?ctx=documentation#rate-and-usage-limits).\n- The API only responds to HTTPS-secured communications. Any requests sent via HTTP return an HTTP 301 redirect to the corresponding HTTPS resources.\n- The API returns request responses in JSON format. When an API request returns an error, it is sent in the JSON response as an error key.\n    \n\n## Authentication\n\n`Add details on the authorization keys/tokens required, steps that cover how to get them, and the relevant error codes.`\n\nThe ((product name)) API uses ((add your API's authorization type)) for authentication.\n\n`The details given below are from the Postman API's documentation. You can reference it to write your own authentication section.`\n\nPostman uses API keys for authentication. You can generate a Postman API key in the [API keys](https://postman.postman.co/settings/me/api-keys) section of your Postman account settings.\n\nYou must include an API key in each request to the Postman API with the X-Api-Key request header.\n\n### Authentication error response\n\nIf an API key is missing, malformed, or invalid, you will receive an HTTP 401 Unauthorized response code.\n\n## Rate and usage limits\n\n`Use this section to cover your APIs' terms of use. Include API limits, constraints, and relevant error codes, so consumers understand the permitted API usage and practices.`\n\n`The example given below is from The Postman API's documentation. Use it as a reference to write your APIs' terms of use.`\n\nAPI access rate limits apply at a per-API key basis in unit time. The limit is 300 requests per minute. Also, depending on your plan, you may have usage limits. If you exceed either limit, your request will return an HTTP 429 Too Many Requests status code.\n\nEach API response returns the following set of headers to help you identify your use status:\n\n| Header | Description |\n| --- | --- |\n| `X-RateLimit-Limit` | The maximum number of requests that the consumer is permitted to make per minute. |\n| `X-RateLimit-Remaining` | The number of requests remaining in the current rate limit window. |\n| `X-RateLimit-Reset` | The time at which the current rate limit window resets in UTC epoch seconds. |\n\n### 503 response\n\nAn HTTP `503` response from our servers indicates there is an unexpected spike in API access traffic. The server is usually operational within the next five minutes. If the outage persists or you receive any other form of an HTTP `5XX` error, [contact support](https://support.postman.com/hc/en-us/requests/new/).\n\n### **Need some help?**\n\n`Add links that customers can refer to whenever they need help.`\n\nIn case you have questions, go through our tutorials ((link to your video or help documentation here)). Or visit our FAQ page ((link to the relevant page)).\n\nOr you can check out our community forum, there’s a good chance our community has an answer for you. Visit our developer forum ((link to developer forum)) to review topics, ask questions, and learn from others.\n\n`You can also document or add links to libraries, code examples, and other resources needed to make a request.`",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "16791722"
+  },
+  "item": [
+    {
+      "name": "Collections",
+      "item": [
+        {
+          "name": "Create a collection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"collection\": {\n        \"info\": {\n            \"name\": \"{{collectionName}}\",\n            \"schema\": \"{{collectionSchemaUrl}}\"\n        },\n        \"item\": [\n            {\n                \"request\": {}\n            }\n        ]\n    }\n}"
+            },
+            "url": {
+              "raw": "https://api.getpostman.com/collections",
+              "protocol": "https",
+              "host": [
+                "api",
+                "getpostman",
+                "com"
+              ],
+              "path": [
+                "collections"
+              ],
+              "query": [
+                {
+                  "key": "workspace",
+                  "value": "{{workspaceId}}",
+                  "description": "Optional. A workspace ID in which to create the collection.\n\nIf you do not include this query parameter, the system creates the collection in your \"My Workspace\" workspace.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Creates a collection using the [Postman Collection v2 schema format](https://schema.postman.com/json/collection/v2.1.0/docs/index.html). Include a `collection` object in the request body that contains the following required properties:\n\n*   `info` — An **object** that contains the following properties:\n    *   `name` — A **string** value that contains the collection's name.\n    *   `schema` — A **string** that contains a URL to the collection's schema. For example, the `https://schema.getpostman.com/collection/v1` URL.\n*   `item` — An **object** that contains the HTTP request and response information.\n    *   `request` — An **object** that contains the collection's request information. For a complete list of values, refer to the `definitions.request` entry in the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json). If you pass an empty object for this value, the system defaults to an untitled GET request.\n\n**Note:**\n\n*   For a complete list of available property values for this endpoint, use the following references available in the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json):\n    *   `info` object — Use the `definitions.info` entry.\n    *   `item` object — Use the `definitions.items` entry.\n*   For all other possible values, refer to the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json)."
+          },
+          "response": [
+            {
+              "name": "Successful Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"collection\": {\n        \"info\": {\n            \"name\": \"Test Collection\",\n            \"description\": \"This collection makes a request to the Postman Echo service to get a list of request headers sent by an HTTP client.\",\n            \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"\n        },\n        \"item\": [\n            {\n                \"name\": \"Test GET Response\",\n                \"event\": [\n                    {\n                        \"listen\": \"test\",\n                        \"script\": {\n                            \"id\": \"7d2334fc-a84a-4c3d-b26c-7529afa4c0ae\",\n                            \"exec\": [\n                                \"pm.test(\\\"Status code is 200\\\", function () {\",\n                                \"    pm.response.to.have.status(200);\",\n                                \"});\"\n                                ],\n                            \"type\": \"text/javascript\"\n                            }\n                        }\n                    ],\n                \"request\": {\n                    \"url\": \"https://echo.getpostman.com/headers\",\n                    \"method\": \"GET\",\n                    \"header\": [\n                        {\n                            \"key\": \"Content-Type\",\n                            \"value\": \"application/json\"\n                        }\n                    ]\n                }\n            }\n        ]\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://api.getpostman.com/collections",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections"
+                  ],
+                  "query": [
+                    {
+                      "key": "workspace",
+                      "value": "1f0df51a-8658-4ee8-a2a1-d2567dfa09a9",
+                      "description": "Optional. A workspace ID in which to create the collection.\n\nIf you do not include this query parameter, the system creates the collection in your \"My Workspace\" workspace.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "name": "Content-Type",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"collection\": {\n        \"id\": \"12ece9e1-2abf-4edc-8e34-de66e74114d2\",\n        \"name\": \"Test Collection\",\n        \"uid\": \"12345678-12ece9e1-2abf-4edc-8e34-de66e74114d2\"\n    }\n}"
+            },
+            {
+              "name": "Bad Request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"collection\": {\n        \"info\": {\n            \"name\": \"Test Collection\",\n            \"description\": \"This collection makes a request to the Postman Echo service to get a list of request headers sent by an HTTP client.\",\n            \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"\n        },\n        \"item\": [\n            {\n                \"name\": \"Test GET Response\",\n                \"event\": [\n                    {\n                        \"listen\": \"test\",\n                        \"script\": {\n                            \"id\": \"7d2334fc-a84a-4c3d-b26c-7529afa4c0ae\",\n                            \"exec\": [\n                                \"pm.test(\\\"Status code is 200\\\", function () {\",\n                                \"    pm.response.to.have.status(200);\",\n                                \"});\"\n                                ],\n                            \"type\": \"text/javascript\"\n                            }\n                        }\n                    ],\n                \"request\": {\n                    \"url\": \"https://echo.getpostman.com/headers\",\n                    \"method\": \"GET\",\n                    \"header\": [\n                        {\n                            \"key\": \"Content-Type\",\n                            \"value\": \"application/json\"\n                        }\n                    ]\n                }\n            }\n        ]\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://api.getpostman.com/collections",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections"
+                  ],
+                  "query": [
+                    {
+                      "key": "workspace",
+                      "value": "1f0df51a-8658-4ee8-a2a1-d2567dfa09a9",
+                      "description": "Optional. A workspace ID in which to create the collection.\n\nIf you do not include this query parameter, the system creates the collection in your \"My Workspace\" workspace.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "name": "Content-Type",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"name\": \"instanceFoundError\",\n        \"message\": \"The specified item already exists.\",\n        \"details\": {\n            \"item\": \"collection\",\n            \"id\": \"12ece9e1-2abf-4edc-8e34-de66e74114d2\"\n        }\n    }\n}"
+            },
+            {
+              "name": "Malformed Request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "name": "Content-Type",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"collection\": {\n        \"item\": [\n            {\n                \"name\": \"Test GET Response\",\n                \"event\": [\n                    {\n                        \"listen\": \"test\",\n                        \"script\": {\n                            \"id\": \"7d2334fc-a84a-4c3d-b26c-7529afa4c0ae\",\n                            \"exec\": [\n                                \"pm.test(\\\"Status code is 200\\\", function () {\",\n                                \"    pm.response.to.have.status(200);\",\n                                \"});\"\n                                ],\n                            \"type\": \"text/javascript\"\n                            }\n                        }\n                    ],\n                \"request\": {\n                    \"url\": \"https://echo.getpostman.com/headers\",\n                    \"method\": \"GET\",\n                    \"header\": [\n                        {\n                            \"key\": \"Content-Type\",\n                            \"value\": \"application/json\"\n                        }\n                    ]\n                }\n            }\n        ]\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://api.getpostman.com/collections",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections"
+                  ],
+                  "query": [
+                    {
+                      "key": "workspace",
+                      "value": "1f0df51a-8658-4ee8-a2a1-d2567dfa09a9",
+                      "description": "Optional. A workspace ID in which to create the collection.\n\nIf you do not include this query parameter, the system creates the collection in your \"My Workspace\" workspace.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"name\": \"malformedRequestError\",\n        \"message\": \"Found 1 errors with the supplied collection.\",\n        \"details\": [\n            \": must have required property 'info'\"\n        ]\n    }\n}"
+            },
+            {
+              "name": "Rate Limit Exceeded",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"collection\": {\n        \"item\": [\n            {\n                \"name\": \"Test GET Response\",\n                \"event\": [\n                    {\n                        \"listen\": \"test\",\n                        \"script\": {\n                            \"id\": \"7d2334fc-a84a-4c3d-b26c-7529afa4c0ae\",\n                            \"exec\": [\n                                \"pm.test(\\\"Status code is 200\\\", function () {\",\n                                \"    pm.response.to.have.status(200);\",\n                                \"});\"\n                                ],\n                            \"type\": \"text/javascript\"\n                            }\n                        }\n                    ],\n                \"request\": {\n                    \"url\": \"https://echo.getpostman.com/headers\",\n                    \"method\": \"GET\",\n                    \"header\": [\n                        {\n                            \"key\": \"Content-Type\",\n                            \"value\": \"application/json\"\n                        }\n                    ]\n                }\n            }\n        ]\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://api.getpostman.com/collections",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections"
+                  ],
+                  "query": [
+                    {
+                      "key": "workspace",
+                      "value": "1f0df51a-8658-4ee8-a2a1-d2567dfa09a9",
+                      "description": "Optional. A workspace ID in which to create the collection.\n\nIf you do not include this query parameter, the system creates the collection in your \"My Workspace\" workspace.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": ""
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"rateLimited\",\n    \"message\": \"Rate limit exceeded. Please retry after 1669048687\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get a collection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.getpostman.com/collections/{{collectionId}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "getpostman",
+                "com"
+              ],
+              "path": [
+                "collections",
+                "{{collectionId}}"
+              ],
+              "query": [
+                {
+                  "key": "access_key",
+                  "value": "{{accessKey}}",
+                  "description": "Optional. A collection's read-only access key. Using this query parameter does not require an API key to call the endpoint.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Gets information about a collection. For a complete list of this endpoint's possible values, use the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json)."
+          },
+          "response": [
+            {
+              "name": "Successful Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.getpostman.com/collections/12ece9e1-2abf-4edc-8e34-de66e74114d2",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections",
+                    "12ece9e1-2abf-4edc-8e34-de66e74114d2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "name": "Content-Type",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"collection\": {\n        \"info\": {\n            \"name\": \"Test Collection\",\n            \"description\": \"This is a test collection that makes a tiny request to Postman Echo service to get the list of request headers sent by a HTTP client.\",\n            \"_postman_id\": \"12ece9e1-2abf-4edc-8e34-de66e74114d2\",\n            \"schema\": \"https://schema.getpostman.com/json/collection/v2.0.0/collection.json\",\n            \"updatedAt\": \"2022-06-16T20:21:13.000Z\",\n            \"fork\": {\n                \"label\": \"Test Fork\",\n                \"createdAt\": \"2022-06-16T19:51:44.069Z\",\n                \"from\": \"12345678-12ece9e1-2abf-4edc-8e34-de66e74114d2\"\n            }\n        },\n        \"item\": [\n            {\n                \"name\": \"Test GET Response\",\n                \"id\": \"82ee981b-e19f-962a-401e-ea34ebfb4848\",\n                \"event\": [\n                    {\n                        \"listen\": \"test\",\n                        \"script\": {\n                            \"id\": \"7d2334fc-a84a-4c3d-b26c-7529afa4c0ae\",\n                            \"exec\": [\n                                \"pm.test(\\\"Status code is 200\\\", function () {\",\n                                \"    pm.response.to.have.status(200);\",\n                                \"});\"\n                            ],\n                            \"type\": \"text/javascript\"\n                        }\n                    }\n                ],\n                \"request\": {\n                    \"url\": \"https://echo.getpostman.com/headers\",\n                    \"method\": \"GET\",\n                    \"header\": [\n                        {\n                            \"key\": \"Content-Type\",\n                            \"value\": \"application/json\"\n                        }\n                    ]\n                },\n                \"response\": []\n            }\n        ]\n    }\n}"
+            },
+            {
+              "name": "Get Collection with Access Token",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.getpostman.com/collections/12ece9e1-2abf-4edc-8e34-de66e74114d2?access_key={{accessKey}}",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections",
+                    "12ece9e1-2abf-4edc-8e34-de66e74114d2"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_key",
+                      "value": "{{accessKey}}"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"collection\": {\n        \"info\": {\n            \"name\": \"Test Collection\",\n            \"description\": \"This is a test collection that makes a tiny request to Postman Echo service to get the list of request headers sent by a HTTP client.\",\n            \"_postman_id\": \"12ece9e1-2abf-4edc-8e34-de66e74114d2\",\n            \"schema\": \"https://schema.getpostman.com/json/collection/v2.0.0/collection.json\",\n            \"updatedAt\": \"2022-06-16T20:21:13.000Z\",\n            \"fork\": {\n                \"label\": \"Test Fork\",\n                \"createdAt\": \"2022-06-16T19:51:44.069Z\",\n                \"from\": \"12345678-12ece9e1-2abf-4edc-8e34-de66e74114d2\"\n            }\n        },\n        \"item\": [\n            {\n                \"name\": \"Test GET Response\",\n                \"id\": \"82ee981b-e19f-962a-401e-ea34ebfb4848\",\n                \"event\": [\n                    {\n                        \"listen\": \"test\",\n                        \"script\": {\n                            \"id\": \"7d2334fc-a84a-4c3d-b26c-7529afa4c0ae\",\n                            \"exec\": [\n                                \"pm.test(\\\"Status code is 200\\\", function () {\",\n                                \"    pm.response.to.have.status(200);\",\n                                \"});\"\n                            ],\n                            \"type\": \"text/javascript\"\n                        }\n                    }\n                ],\n                \"request\": {\n                    \"url\": \"https://echo.getpostman.com/headers\",\n                    \"method\": \"GET\",\n                    \"header\": [\n                        {\n                            \"key\": \"Content-Type\",\n                            \"value\": \"application/json\"\n                        }\n                    ]\n                },\n                \"response\": []\n            }\n        ]\n    }\n}"
+            },
+            {
+              "name": "Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.getpostman.com/collections/12ece9e1-2abf-4edc-8e34-de66e74114d2",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections",
+                    "12ece9e1-2abf-4edc-8e34-de66e74114d2"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"name\": \"instanceNotFoundError\",\n        \"message\": \"We could not find the collection you are looking for\"\n    }\n}"
+            },
+            {
+              "name": "Rate Limit Exceeded",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.getpostman.com/collections/12ece9e1-2abf-4edc-8e34-de66e74114d2",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections",
+                    "12ece9e1-2abf-4edc-8e34-de66e74114d2"
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n    \"error\": \"rateLimited\",\n    \"message\": \"Rate limit exceeded. Please retry after 1669048687\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete a collection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://api.getpostman.com/collections/{{collectionId}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "getpostman",
+                "com"
+              ],
+              "path": [
+                "collections",
+                "{{collectionId}}"
+              ]
+            },
+            "description": "Deletes a collection."
+          },
+          "response": [
+            {
+              "name": "Successful Response",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "https://api.getpostman.com/collections/12ece9e1-2abf-4edc-8e34-de66e74114d2",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections",
+                    "12ece9e1-2abf-4edc-8e34-de66e74114d2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"collection\": {\n        \"id\": \"12ece9e1-2abf-4edc-8e34-de66e74114d2\",\n        \"uid\": \"12345678-12ece9e1-2abf-4edc-8e34-de66e74114d2\"\n    }\n}"
+            },
+            {
+              "name": "Not Found",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "https://api.getpostman.com/collections/12ece9e1-2abf-4edc-8e34-de66e74114d2",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections",
+                    "12ece9e1-2abf-4edc-8e34-de66e74114d2"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "name": "Content-Type",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"name\": \"instanceNotFoundError\",\n        \"message\": \"The specified item does not exist.\",\n        \"details\": {\n            \"item\": \"collection\",\n            \"id\": \"12ece9e1-2abf-4edc-8e34-de66e74114d2\"\n        }\n    }\n}"
+            },
+            {
+              "name": "Rate Limit Exceeded",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "https://api.getpostman.com/collections/12ece9e1-2abf-4edc-8e34-de66e74114d2",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections",
+                    "12ece9e1-2abf-4edc-8e34-de66e74114d2"
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"rateLimited\",\n    \"message\": \"Rate limit exceeded. Please retry after 1669048687\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update a collection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"collection\": {\n        \"info\": {\n            \"name\": \"{{collectionName}}\",\n            \"schema\": \"{{collectionSchemaUrl}}\"\n        },\n        \"item\": [\n            {\n                \"request\": {}\n            }\n        ]\n    }\n}"
+            },
+            "url": {
+              "raw": "https://api.getpostman.com/collections/{{collectionId}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "getpostman",
+                "com"
+              ],
+              "path": [
+                "collections",
+                "{{collectionId}}"
+              ]
+            },
+            "description": "Updates a collection using the [Postman Collection v2 schema format](https://schema.postman.com/json/collection/v2.1.0/docs/index.html). Include a `collection` object in the request body that contains the following required properties:\n\n- `info` — An **object** that contains the following properties:\n    - `name` — A **string** value that contains the collection's name.\n    - `schema` — A **string** that contains a URL to the collection's schema. For example, the `https://schema.getpostman.com/collection/v1` URL.\n- `item` — An **object** that contains the HTTP request and response information.\n    - `request` — An **object** that contains the collection's request information. For a complete list of values, refer to the `definitions.request` entry in the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json). If you pass an empty object for this value, the system defaults to an untitled GET request.\n\n**Note:**\n\n- For a complete list of available property values for this endpoint, use the following references available in the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json):\n    - `info` object — Use the `definitions.info` entry.\n    - `item` object — Use the `definitions.items` entry.\n- For all other possible values, refer to the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json).\n    \n\n### Important\n\nUse caution when using this endpoint. The system will replace the existing collection with the values passed in the request body."
+          },
+          "response": [
+            {
+              "name": "Successful Response",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"collection\": {\n        \"info\": {\n            \"name\": \"Test Collection\",\n            \"description\": \"This collection makes a request to the Postman Echo service to get a list of request headers sent by an HTTP client.\",\n            \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"\n        },\n        \"item\": [\n            {\n                \"name\": \"Test POST Response\",\n                \"event\": [\n                    {\n                        \"listen\": \"test\",\n                        \"script\": {\n                            \"id\": \"7d2334fc-a84a-4c3d-b26c-7529afa4c0ae\",\n                            \"exec\": [\n                                \"pm.test(\\\"Status code is 200\\\", function () {\",\n                                \"    pm.response.to.have.status(200);\",\n                                \"});\"\n                                ],\n                            \"type\": \"text/javascript\"\n                            }\n                        }\n                    ],\n                \"request\": {\n                    \"url\": \"https://echo.getpostman.com/headers\",\n                    \"method\": \"POST\",\n                    \"header\": [\n                        {\n                            \"key\": \"Content-Type\",\n                            \"value\": \"application/json\"\n                        }\n                    ]\n                }\n            }\n        ]\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://api.getpostman.com/collections/12ece9e1-2abf-4edc-8e34-de66e74114d2",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections",
+                    "12ece9e1-2abf-4edc-8e34-de66e74114d2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "name": "Content-Type",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"collection\": {\n        \"id\": \"12ece9e1-2abf-4edc-8e34-de66e74114d2\",\n        \"name\": \"Test Collection\",\n        \"uid\": \"12345678-12ece9e1-2abf-4edc-8e34-de66e74114d2\"\n    }\n}"
+            },
+            {
+              "name": "Forbidden",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"collection\": {\n        \"info\": {\n            \"name\": \"Test Collection\",\n            \"description\": \"This collection makes a request to the Postman Echo service to get a list of request headers sent by an HTTP client.\",\n            \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"\n        },\n        \"item\": [\n            {\n                \"name\": \"Test POST Response\",\n                \"event\": [\n                    {\n                        \"listen\": \"test\",\n                        \"script\": {\n                            \"id\": \"7d2334fc-a84a-4c3d-b26c-7529afa4c0ae\",\n                            \"exec\": [\n                                \"pm.test(\\\"Status code is 200\\\", function () {\",\n                                \"    pm.response.to.have.status(200);\",\n                                \"});\"\n                                ],\n                            \"type\": \"text/javascript\"\n                            }\n                        }\n                    ],\n                \"request\": {\n                    \"url\": \"https://echo.getpostman.com/headers\",\n                    \"method\": \"POST\",\n                    \"header\": [\n                        {\n                            \"key\": \"Content-Type\",\n                            \"value\": \"application/json\"\n                        }\n                    ]\n                }\n            }\n        ]\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://api.getpostman.com/collections/12ece9e1-2abf-4edc-8e34-de66e74114d2",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections",
+                    "12ece9e1-2abf-4edc-8e34-de66e74114d2"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"name\": \"forbiddenError\",\n        \"message\": \"You do not have enough permissions to perform this action.\"\n    }\n}"
+            },
+            {
+              "name": "Not Found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"collection\": {\n        \"info\": {\n            \"name\": \"Test Collection\",\n            \"description\": \"This collection makes a request to the Postman Echo service to get a list of request headers sent by an HTTP client.\",\n            \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"\n        },\n        \"item\": [\n            {\n                \"name\": \"Test POST Response\",\n                \"event\": [\n                    {\n                        \"listen\": \"test\",\n                        \"script\": {\n                            \"id\": \"7d2334fc-a84a-4c3d-b26c-7529afa4c0ae\",\n                            \"exec\": [\n                                \"pm.test(\\\"Status code is 200\\\", function () {\",\n                                \"    pm.response.to.have.status(200);\",\n                                \"});\"\n                                ],\n                            \"type\": \"text/javascript\"\n                            }\n                        }\n                    ],\n                \"request\": {\n                    \"url\": \"https://echo.getpostman.com/headers\",\n                    \"method\": \"POST\",\n                    \"header\": [\n                        {\n                            \"key\": \"Content-Type\",\n                            \"value\": \"application/json\"\n                        }\n                    ]\n                }\n            }\n        ]\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://api.getpostman.com/collections/12ece9e1-2abf-4edc-8e34-de66e74114d2",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections",
+                    "12ece9e1-2abf-4edc-8e34-de66e74114d2"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "name": "Content-Type",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"name\": \"instanceNotFoundError\",\n        \"message\": \"The specified item does not exist.\",\n        \"details\": {\n            \"item\": \"collection\",\n            \"id\": \"12ece9e1-2abf-4edc-8e34-de66e74114d2\"\n        }\n    }\n}"
+            },
+            {
+              "name": "Malformed Request",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"collection\": {\n        \"info\": {\n            \"name\": \"Test Collection\"\n        }\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://api.getpostman.com/collections/12ece9e1-2abf-4edc-8e34-de66e74114d2",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections",
+                    "12ece9e1-2abf-4edc-8e34-de66e74114d2"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "name": "Content-Type",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"name\": \"malformedRequestError\",\n        \"message\": \"Found 2 errors with the supplied collection.\",\n        \"details\": [\n            \": must have required property 'item'\",\n            \"info: must have required property 'schema'\"\n        ]\n    }\n}"
+            },
+            {
+              "name": "Collection ID Mismatch",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"collection\": {\n        \"info\": {\n            \"name\": \"Test Collection\",\n            \"description\": \"This collection makes a request to the Postman Echo service to get a list of request headers sent by an HTTP client.\",\n            \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"\n        },\n        \"item\": [\n            {\n                \"name\": \"Test POST Response\",\n                \"event\": [\n                    {\n                        \"listen\": \"test\",\n                        \"script\": {\n                            \"id\": \"7d2334fc-a84a-4c3d-b26c-7529afa4c0ae\",\n                            \"exec\": [\n                                \"pm.test(\\\"Status code is 200\\\", function () {\",\n                                \"    pm.response.to.have.status(200);\",\n                                \"});\"\n                                ],\n                            \"type\": \"text/javascript\"\n                            }\n                        }\n                    ],\n                \"request\": {\n                    \"url\": \"https://echo.getpostman.com/headers\",\n                    \"method\": \"POST\",\n                    \"header\": [\n                        {\n                            \"key\": \"Content-Type\",\n                            \"value\": \"application/json\"\n                        }\n                    ]\n                }\n            }\n        ]\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://api.getpostman.com/collections/12ece9e1-2abf-4edc-8e34-de66e74114d2",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections",
+                    "12ece9e1-2abf-4edc-8e34-de66e74114d2"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "name": "Content-Type",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"name\": \"collectionMismatchError\",\n        \"message\": \"The collection ID in the path does not match the collection ID in the request body.\"\n    }\n}"
+            },
+            {
+              "name": "Rate Limit Exceeded",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"collection\": {\n        \"info\": {\n            \"name\": \"Test Collection\",\n            \"description\": \"This collection makes a request to the Postman Echo service to get a list of request headers sent by an HTTP client.\",\n            \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"\n        },\n        \"item\": [\n            {\n                \"name\": \"Test POST Response\",\n                \"event\": [\n                    {\n                        \"listen\": \"test\",\n                        \"script\": {\n                            \"id\": \"7d2334fc-a84a-4c3d-b26c-7529afa4c0ae\",\n                            \"exec\": [\n                                \"pm.test(\\\"Status code is 200\\\", function () {\",\n                                \"    pm.response.to.have.status(200);\",\n                                \"});\"\n                                ],\n                            \"type\": \"text/javascript\"\n                            }\n                        }\n                    ],\n                \"request\": {\n                    \"url\": \"https://echo.getpostman.com/headers\",\n                    \"method\": \"POST\",\n                    \"header\": [\n                        {\n                            \"key\": \"Content-Type\",\n                            \"value\": \"application/json\"\n                        }\n                    ]\n                }\n            }\n        ]\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://api.getpostman.com/collections/12ece9e1-2abf-4edc-8e34-de66e74114d2",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections",
+                    "12ece9e1-2abf-4edc-8e34-de66e74114d2"
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"rateLimited\",\n    \"message\": \"Rate limit exceeded. Please retry after 1669048687\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get all collections",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.getpostman.com/collections",
+              "protocol": "https",
+              "host": [
+                "api",
+                "getpostman",
+                "com"
+              ],
+              "path": [
+                "collections"
+              ],
+              "query": [
+                {
+                  "key": "workspace",
+                  "value": "{{workspaceId}}",
+                  "description": "Optional. A workspace ID.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Gets all of your [collections](https://www.getpostman.com/docs/collections). The response includes all of your subscribed collections."
+          },
+          "response": [
+            {
+              "name": "Successful Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.getpostman.com/collections",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections"
+                  ],
+                  "query": [
+                    {
+                      "key": "workspace",
+                      "value": "1f0df51a-8658-4ee8-a2a1-d2567dfa09a9",
+                      "description": "Optional. A workspace ID.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"collections\": [\n        {\n            \"id\": \"dac5eac9-148d-a32e-b76b-3edee9da28f7\",\n            \"name\": \"Cloud API\",\n            \"owner\": \"12345678\",\n            \"createdAt\": \"2022-04-12T10:29:46.000Z\",\n            \"updatedAt\": \"2022-04-12T10:29:56.000Z\",\n            \"uid\": \"12345678-dac5eac9-148d-a32e-b76b-3edee9da28f7\",\n            \"isPublic\": true\n        },\n        {\n            \"id\": \"12ece9e1-2abf-4edc-8e34-de66e74114d2\",\n            \"name\": \"Test Collection\",\n            \"owner\": \"12345678\",\n            \"createdAt\": \"2022-01-13T10:21:46.000Z\",\n            \"updatedAt\": \"2022-02-12T11:29:56.000Z\",\n            \"uid\": \"12345678-12ece9e1-2abf-4edc-8e34-de66e74114d2\",\n            \"isPublic\": false,\n            \"fork\": {\n                \"label\": \"Test Fork\",\n                \"createdAt\": \"2022-06-16T19:51:44.069Z\",\n                \"from\": \"12345678-12ece9e1-2abf-4edc-8e34-de66e74114d2\"\n            }\n        },\n        {\n            \"id\": \"f695cab7-6878-eb55-7943-ad88e1ccfd65\",\n            \"name\": \"Postman Echo\",\n            \"owner\": \"12345678\",\n            \"createdAt\": \"2021-04-11T09:18:26.000Z\",\n            \"updatedAt\": \"2022-05-01T15:29:32.000Z\",\n            \"uid\": \"12345678-f695cab7-6878-eb55-7943-ad88e1ccfd65\",\n            \"isPublic\": true\n        }\n    ]\n}"
+            },
+            {
+              "name": "Filter by Workspace",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.getpostman.com/collections?workspace=1f0df51a-8658-4ee8-a2a1-d2567dfa09a9",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections"
+                  ],
+                  "query": [
+                    {
+                      "key": "workspace",
+                      "value": "1f0df51a-8658-4ee8-a2a1-d2567dfa09a9",
+                      "description": "Optional. A workspace ID."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"collections\": [\n        {\n            \"id\": \"dac5eac9-148d-a32e-b76b-3edee9da28f7\",\n            \"name\": \"Cloud API\",\n            \"owner\": \"12345678\",\n            \"createdAt\": \"2022-04-12T10:29:46.000Z\",\n            \"updatedAt\": \"2022-04-12T10:29:56.000Z\",\n            \"uid\": \"12345678-dac5eac9-148d-a32e-b76b-3edee9da28f7\",\n            \"isPublic\": true\n        }\n    ]\n}"
+            },
+            {
+              "name": "Rate Limit Exceeded",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.getpostman.com/collections",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "getpostman",
+                    "com"
+                  ],
+                  "path": [
+                    "collections"
+                  ],
+                  "query": [
+                    {
+                      "key": "workspace",
+                      "value": "1f0df51a-8658-4ee8-a2a1-d2567dfa09a9",
+                      "description": "Optional. A workspace ID.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"rateLimited\",\n    \"message\": \"Rate limit exceeded. Please retry after 1669048687\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "The `/collections` endpoints let you manage your [collections](https://learning.postman.com/docs/sending-requests/intro-to-collections/)."
+    },
+    {
+      "name": "portal",
+      "item": [
+        {
+          "name": "Rooms",
+          "item": [
+            {
+              "name": "Get all rooms",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/rooms/available?page=1&size=10&startDate=2023-01-20&endDate=2023-01-30",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "rooms",
+                    "available"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Optional. A workspace ID."
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    },
+                    {
+                      "key": "startDate",
+                      "value": "2023-01-20"
+                    },
+                    {
+                      "key": "endDate",
+                      "value": "2023-01-30"
+                    }
+                  ]
+                },
+                "description": "Gets all of your [collections](https://www.getpostman.com/docs/collections). The response includes all of your subscribed collections."
+              },
+              "response": []
+            },
+            {
+              "name": "Get room details",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlLocal}}/api/v0/portal/rooms/1",
+                  "host": [
+                    "{{baseUrlLocal}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "rooms",
+                    "1"
+                  ],
+                  "query": [
+                    {
+                      "key": "startDate",
+                      "value": "2023-01-01",
+                      "disabled": true
+                    },
+                    {
+                      "key": "endDate",
+                      "value": "2023-01-10",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Gets all of your [collections](https://www.getpostman.com/docs/collections). The response includes all of your subscribed collections."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Booking",
+          "item": [
+            {
+              "name": "create booking",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"startDate\": \"2023-01-20\",\n    \"endDate\": \"2023-01-30\",\n    \"room\": \"65a1b57341ab48a30d06375f\",\n    \"totalPrice\": 2000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/booking",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "booking"
+                  ]
+                },
+                "description": "Gets all of your [collections](https://www.getpostman.com/docs/collections). The response includes all of your subscribed collections."
+              },
+              "response": []
+            },
+            {
+              "name": "get all my booking",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"startDate\": \"2023-01-20\",\n    \"endDate\": \"2023-01-30\",\n    \"room\": \"65a1b57341ab48a30d06375f\",\n    \"totalPrice\": 2000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/booking/my",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "booking",
+                    "my"
+                  ]
+                },
+                "description": "Gets all of your [collections](https://www.getpostman.com/docs/collections). The response includes all of your subscribed collections."
+              },
+              "response": []
+            },
+            {
+              "name": "get booking details",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"startDate\": \"2023-01-20\",\n    \"endDate\": \"2023-01-30\",\n    \"room\": \"65a1b57341ab48a30d06375f\",\n    \"totalPrice\": 2000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/booking/65aa684cdb75ac49803569e5",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "booking",
+                    "65aa684cdb75ac49803569e5"
+                  ]
+                },
+                "description": "Gets all of your [collections](https://www.getpostman.com/docs/collections). The response includes all of your subscribed collections."
+              },
+              "response": []
+            },
+            {
+              "name": "pay booking",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"token\": \"tok_1OaH1DBQWp069pqTZ4RzPl0x\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/booking/65aa684cdb75ac49803569e5/pay",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "booking",
+                    "65aa684cdb75ac49803569e5",
+                    "pay"
+                  ]
+                },
+                "description": "Gets all of your [collections](https://www.getpostman.com/docs/collections). The response includes all of your subscribed collections."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "User",
+          "item": [
+            {
+              "name": "get user profile",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/users/6588d109052b0ff3ce596c68",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "users",
+                    "6588d109052b0ff3ce596c68"
+                  ]
+                },
+                "description": "Gets all of your [collections](https://www.getpostman.com/docs/collections). The response includes all of your subscribed collections."
+              },
+              "response": []
+            },
+            {
+              "name": "Create User",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "userName",
+                      "value": "momo",
+                      "type": "text"
+                    },
+                    {
+                      "key": "email",
+                      "value": "momo@gmail.com",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "pass@123",
+                      "type": "text"
+                    },
+                    {
+                      "key": "confirmPassword",
+                      "value": "pass@123",
+                      "type": "text"
+                    },
+                    {
+                      "key": "phoneNumber",
+                      "value": "01226521203",
+                      "type": "text"
+                    },
+                    {
+                      "key": "country",
+                      "value": "egypt",
+                      "type": "text"
+                    },
+                    {
+                      "key": "role",
+                      "value": "user",
+                      "type": "text"
+                    },
+                    {
+                      "key": "profileImage",
+                      "type": "file",
+                      "src": "/home/ahmedmostafa/Pictures/user.jpg"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/users",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "users"
+                  ]
+                },
+                "description": "Gets information about the authenticated user."
+              },
+              "response": []
+            },
+            {
+              "name": "forget password",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"test12@gmail.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/users/forgot-password",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "users",
+                    "forgot-password"
+                  ]
+                },
+                "description": "Gets information about the authenticated user."
+              },
+              "response": []
+            },
+            {
+              "name": "change password",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NTg5NjE1YzlkZDllNWVmZDRhMjQ1MGIiLCJyb2xlIjoidXNlciIsInZlcmlmaWVkIjpmYWxzZSwiaWF0IjoxNzAzNTA4MjExLCJleHAiOjE3MDQ3MTc4MTF9.vaWdlR2yfqGL-kyBWgbmGCXBzwDTWzgYpPzXDlQYRV8",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"oldPassword\": \"pass@123\",\n  \"newPassword\": \"aa\",\n  \"confirmPassword\": \"aa\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/users/change-password",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "users",
+                    "change-password"
+                  ]
+                },
+                "description": "Gets information about the authenticated user."
+              },
+              "response": []
+            },
+            {
+              "name": "reset password",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NTg4YjdhNTk4YzNhYWYwYjk2NDUzYTYiLCJyb2xlIjoidXNlciIsInZlcmlmaWVkIjpmYWxzZSwiaWF0IjoxNzAzNDk1ODI4LCJleHAiOjE3MDQ3MDU0Mjh9.AT4r8xeywjTb-8ZBuZ0BwC-XU9yoJABRvEYz8C2cLkE",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"a.moustafa@aydi.com\",\n    \"password\": \"bb\",\n    \"confirmPassword\": \"bb\",\n    \"seed\": \"2c2a\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/users/reset-password",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "users",
+                    "reset-password"
+                  ]
+                },
+                "description": "Gets information about the authenticated user."
+              },
+              "response": []
+            },
+            {
+              "name": "login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"user@gmail.com\",\n    \"password\": \"pass@123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/users/login",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "users",
+                    "login"
+                  ]
+                },
+                "description": "Gets information about the authenticated user."
+              },
+              "response": []
+            },
+            {
+              "name": "google auth",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"accessToken\": \"eyJhbGciOiJSUzI1NiIsImtpZCI6IjFmNDBmMGE4ZWYzZDg4MDk3OGRjODJmMjVjM2VjMzE3YzZhNWI3ODEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiIzMjAxNzQ0NDY5MDEtNzV2aHIyMGJ0OWVpNWw4OTZ1bDNsbGRoOTJic2hiZGcuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJhdWQiOiIzMjAxNzQ0NDY5MDEtNzV2aHIyMGJ0OWVpNWw4OTZ1bDNsbGRoOTJic2hiZGcuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJzdWIiOiIxMTczMTAyODgwNTU2OTczOTIyNDgiLCJlbWFpbCI6Im1zbW1hMTk5OThAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsIm5iZiI6MTcwNTQyMDcyOSwibmFtZSI6Ik1vaGFtZWQgU2FlaWQiLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSUxPcE9LU2FnS0Zpb193YUcySE1tZWtER0NiR056Mk5SanhZUG9OWEE5PXM5Ni1jIiwiZ2l2ZW5fbmFtZSI6Ik1vaGFtZWQiLCJmYW1pbHlfbmFtZSI6IlNhZWlkIiwibG9jYWxlIjoiYXIiLCJpYXQiOjE3MDU0MjEwMjksImV4cCI6MTcwNTQyNDYyOSwianRpIjoiYTNhZGUwZjhiOGM5NTM5NDkzN2QxNDhjNTA4MmIzOTQzMzQ2ZjcyOCJ9.GG8_zDdPz0s4qreSzgnEGtE4SH-3VH4xvfi-1uoO8CBxEfbmOm2BGR-ySwN0s3X5bJpHDSJh7NVKTXKxyZmVDn0eBcmPGzBdUHrkZhJsKw_gS_ktpw5HC2BxG6C6mCCsSK6uMVIt590GPBG87IQRJDYXIuk43JauuA3wfnFB6D_MAWdxSB8Pi-UpHuDqGsHnMsGKBqb7O_V1rCLPabk6b8sIi8anc3AUQFwtqR8jb3abGplIuoqWCiqCDBo_fbYSQLRyjwF9xZhOKgh6Uj3RZX7FjX8ZxhrMMl0iK4qrLIOF41MrU80rCTQ7feyNxBCePDPU-zhn4CH54e1Gxmfa3w\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlLocal}}/api/v0/portal/users/auth/google",
+                  "host": [
+                    "{{baseUrlLocal}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "users",
+                    "auth",
+                    "google"
+                  ]
+                },
+                "description": "Gets information about the authenticated user."
+              },
+              "response": []
+            },
+            {
+              "name": "facebook auth",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"accessToken\": \"eyJhbGciOiJSUzI1NiIsImtpZCI6IjFmNDBmMGE4ZWYzZDg4MDk3OGRjODJmMjVjM2VjMzE3YzZhNWI3ODEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiIzMjAxNzQ0NDY5MDEtNzV2aHIyMGJ0OWVpNWw4OTZ1bDNsbGRoOTJic2hiZGcuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJhdWQiOiIzMjAxNzQ0NDY5MDEtNzV2aHIyMGJ0OWVpNWw4OTZ1bDNsbGRoOTJic2hiZGcuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJzdWIiOiIxMTczMTAyODgwNTU2OTczOTIyNDgiLCJlbWFpbCI6Im1zbW1hMTk5OThAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsIm5iZiI6MTcwNTQyMDcyOSwibmFtZSI6Ik1vaGFtZWQgU2FlaWQiLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSUxPcE9LU2FnS0Zpb193YUcySE1tZWtER0NiR056Mk5SanhZUG9OWEE5PXM5Ni1jIiwiZ2l2ZW5fbmFtZSI6Ik1vaGFtZWQiLCJmYW1pbHlfbmFtZSI6IlNhZWlkIiwibG9jYWxlIjoiYXIiLCJpYXQiOjE3MDU0MjEwMjksImV4cCI6MTcwNTQyNDYyOSwianRpIjoiYTNhZGUwZjhiOGM5NTM5NDkzN2QxNDhjNTA4MmIzOTQzMzQ2ZjcyOCJ9.GG8_zDdPz0s4qreSzgnEGtE4SH-3VH4xvfi-1uoO8CBxEfbmOm2BGR-ySwN0s3X5bJpHDSJh7NVKTXKxyZmVDn0eBcmPGzBdUHrkZhJsKw_gS_ktpw5HC2BxG6C6mCCsSK6uMVIt590GPBG87IQRJDYXIuk43JauuA3wfnFB6D_MAWdxSB8Pi-UpHuDqGsHnMsGKBqb7O_V1rCLPabk6b8sIi8anc3AUQFwtqR8jb3abGplIuoqWCiqCDBo_fbYSQLRyjwF9xZhOKgh6Uj3RZX7FjX8ZxhrMMl0iK4qrLIOF41MrU80rCTQ7feyNxBCePDPU-zhn4CH54e1Gxmfa3w\",\n    \"userID\":\"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlLocal}}/api/v0/portal/users/auth/facebook",
+                  "host": [
+                    "{{baseUrlLocal}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "users",
+                    "auth",
+                    "facebook"
+                  ]
+                },
+                "description": "Gets information about the authenticated user."
+              },
+              "response": []
+            }
+          ],
+          "description": "The `/me` endpoints let you manage information about the authenticated user."
+        },
+        {
+          "name": "Ads",
+          "item": [
+            {
+              "name": "get all",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/ads",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "ads"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "details",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/ads/659a889a0d49a3f82146c265",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "ads",
+                    "659a889a0d49a3f82146c265"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Favorite-rooms",
+          "item": [
+            {
+              "name": "get my favorite rooms",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/favorite-rooms",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "favorite-rooms"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "add to favorite",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"roomId\":\"659ebcc1a432e80c229044a0\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/favorite-rooms",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "favorite-rooms"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "remove favorite",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"roomId\":\"659dc3319edbda82a2cac01c\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/favorite-rooms/659ebcc1a432e80c229044a0",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "favorite-rooms",
+                    "659ebcc1a432e80c229044a0"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Room-comments",
+          "item": [
+            {
+              "name": "get all room comments",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/room-comments/65a07140283b56f568210379",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "room-comments",
+                    "65a07140283b56f568210379"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create comment",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"roomId\":\"65a07140283b56f568210379\",\n    \"comment\":\"test comment 1\"\n\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/room-comments",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "room-comments"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "remove comment",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"roomId\":\"659dc3319edbda82a2cac01c\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/room-comments/65a12fb62eae28263146884c",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "room-comments",
+                    "65a12fb62eae28263146884c"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update comment",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"comment\":\"test updated\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlLocal}}/api/v0/portal/room-comments/65a12f452eae282631468840",
+                  "host": [
+                    "{{baseUrlLocal}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "room-comments",
+                    "65a12f452eae282631468840"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Room-reviews",
+          "item": [
+            {
+              "name": "get all room reviews",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/room-reviews/65a07140283b56f568210379",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "room-reviews",
+                    "65a07140283b56f568210379"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create review",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"roomId\": \"65a07140283b56f568210379\",\n    \"rating\": 3,\n    \"review\": \"test review\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/room-reviews",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "room-reviews"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update comment",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"comment\":\"test updated\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/portal/room-comments/65a12f452eae282631468840",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "portal",
+                    "room-comments",
+                    "65a12f452eae282631468840"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "admin",
+      "item": [
+        {
+          "name": "User",
+          "item": [
+            {
+              "name": "Get all users",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/users?page=1&size=10",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "users"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Optional. A workspace ID."
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Gets all of your [collections](https://www.getpostman.com/docs/collections). The response includes all of your subscribed collections."
+              },
+              "response": []
+            },
+            {
+              "name": "get user profile",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/users/6588b8439c4e440021a82bdc",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "users",
+                    "6588b8439c4e440021a82bdc"
+                  ]
+                },
+                "description": "Gets all of your [collections](https://www.getpostman.com/docs/collections). The response includes all of your subscribed collections."
+              },
+              "response": []
+            },
+            {
+              "name": "Create User",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "userName",
+                      "value": "admin",
+                      "type": "text"
+                    },
+                    {
+                      "key": "email",
+                      "value": "admin@gmail.com",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "pass@123",
+                      "type": "text"
+                    },
+                    {
+                      "key": "confirmPassword",
+                      "value": "pass@123",
+                      "type": "text"
+                    },
+                    {
+                      "key": "phoneNumber",
+                      "value": "0111212122",
+                      "type": "text"
+                    },
+                    {
+                      "key": "country",
+                      "value": "egypt",
+                      "type": "text"
+                    },
+                    {
+                      "key": "role",
+                      "value": "admin",
+                      "type": "text"
+                    },
+                    {
+                      "key": "profileImage",
+                      "type": "file",
+                      "src": "/home/ahmedmostafa/Pictures/subervisor.jpeg"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/users",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "users"
+                  ]
+                },
+                "description": "Gets information about the authenticated user."
+              },
+              "response": []
+            },
+            {
+              "name": "forget password",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"userName\": \"taha\",\n    \"country\": \"egypt \",\n    \"email\": \"test12@gmail.com\",\n    \"password\": \"pass@123\",\n    \"phoneNumber\": \"01000000000\",\n    \"role\": \"admin\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/users",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "users"
+                  ]
+                },
+                "description": "Gets information about the authenticated user."
+              },
+              "response": []
+            },
+            {
+              "name": "change password",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NTg5NjE1YzlkZDllNWVmZDRhMjQ1MGIiLCJyb2xlIjoidXNlciIsInZlcmlmaWVkIjpmYWxzZSwiaWF0IjoxNzAzNTA4MjExLCJleHAiOjE3MDQ3MTc4MTF9.vaWdlR2yfqGL-kyBWgbmGCXBzwDTWzgYpPzXDlQYRV8",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"oldPassword\": \"pass@123\",\n  \"newPassword\": \"aa\",\n  \"confirmPassword\": \"aa\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/users/change-password",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "users",
+                    "change-password"
+                  ]
+                },
+                "description": "Gets information about the authenticated user."
+              },
+              "response": []
+            },
+            {
+              "name": "reset password",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NTg4YjdhNTk4YzNhYWYwYjk2NDUzYTYiLCJyb2xlIjoidXNlciIsInZlcmlmaWVkIjpmYWxzZSwiaWF0IjoxNzAzNDk1ODI4LCJleHAiOjE3MDQ3MDU0Mjh9.AT4r8xeywjTb-8ZBuZ0BwC-XU9yoJABRvEYz8C2cLkE",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"a.moustafa@aydi.com\",\n    \"password\": \"bb\",\n    \"confirmPassword\": \"bb\",\n    \"seed\": \"2c2a\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/users/reset-password",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "users",
+                    "reset-password"
+                  ]
+                },
+                "description": "Gets information about the authenticated user."
+              },
+              "response": []
+            },
+            {
+              "name": "login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"admin@gmail.com\",\n    \"password\": \"pass@123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/users/login",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "users",
+                    "login"
+                  ]
+                },
+                "description": "Gets information about the authenticated user."
+              },
+              "response": []
+            }
+          ],
+          "description": "The `/me` endpoints let you manage information about the authenticated user."
+        },
+        {
+          "name": "Room",
+          "item": [
+            {
+              "name": "Create room",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "roomNumber",
+                      "value": "1001-10",
+                      "type": "text"
+                    },
+                    {
+                      "key": "imgs",
+                      "type": "file",
+                      "src": [
+                        "/home/ahmedmostafa/Pictures/user.jpg",
+                        "/home/ahmedmostafa/Pictures/bg.jpg",
+                        "/home/ahmedmostafa/Pictures/bg1.jpg",
+                        "/home/ahmedmostafa/Pictures/hero.jpeg",
+                        "/home/ahmedmostafa/Pictures/subervisor.jpeg"
+                      ]
+                    },
+                    {
+                      "key": "price",
+                      "value": "500",
+                      "type": "text"
+                    },
+                    {
+                      "key": "capacity",
+                      "value": "3",
+                      "type": "text"
+                    },
+                    {
+                      "key": "discount",
+                      "value": "0",
+                      "type": "text"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "65a6216ea5d9953dd42c6811",
+                      "type": "text"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "65a62112a5d9953dd42c680b",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/rooms",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "rooms"
+                  ],
+                  "query": [
+                    {
+                      "key": "workspace",
+                      "value": "{{workspaceId}}",
+                      "description": "Optional. A workspace ID in which to create the collection.\n\nIf you do not include this query parameter, the system creates the collection in your \"My Workspace\" workspace.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Creates a collection using the [Postman Collection v2 schema format](https://schema.postman.com/json/collection/v2.1.0/docs/index.html). Include a `collection` object in the request body that contains the following required properties:\n\n*   `info` — An **object** that contains the following properties:\n    *   `name` — A **string** value that contains the collection's name.\n    *   `schema` — A **string** that contains a URL to the collection's schema. For example, the `https://schema.getpostman.com/collection/v1` URL.\n*   `item` — An **object** that contains the HTTP request and response information.\n    *   `request` — An **object** that contains the collection's request information. For a complete list of values, refer to the `definitions.request` entry in the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json). If you pass an empty object for this value, the system defaults to an untitled GET request.\n\n**Note:**\n\n*   For a complete list of available property values for this endpoint, use the following references available in the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json):\n    *   `info` object — Use the `definitions.info` entry.\n    *   `item` object — Use the `definitions.items` entry.\n*   For all other possible values, refer to the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json)."
+              },
+              "response": []
+            },
+            {
+              "name": "update room",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "imgs",
+                      "type": "file",
+                      "src": [
+                        "/home/ahmedmostafa/Pictures/bg.jpg",
+                        "/home/ahmedmostafa/Pictures/hero.jpeg"
+                      ]
+                    },
+                    {
+                      "key": "price",
+                      "value": "600",
+                      "type": "text"
+                    },
+                    {
+                      "key": "capacity",
+                      "value": "2",
+                      "type": "text"
+                    },
+                    {
+                      "key": "discount",
+                      "value": "0",
+                      "type": "text"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "6596c44cf4e82aa5c8010b53",
+                      "type": "text"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "6596c479f4e82aa5c8010b5d",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrlLocal}}/api/v0/admin/rooms/659dc3319edbda82a2cac01c",
+                  "host": [
+                    "{{baseUrlLocal}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "rooms",
+                    "659dc3319edbda82a2cac01c"
+                  ],
+                  "query": [
+                    {
+                      "key": "workspace",
+                      "value": "{{workspaceId}}",
+                      "description": "Optional. A workspace ID in which to create the collection.\n\nIf you do not include this query parameter, the system creates the collection in your \"My Workspace\" workspace.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Creates a collection using the [Postman Collection v2 schema format](https://schema.postman.com/json/collection/v2.1.0/docs/index.html). Include a `collection` object in the request body that contains the following required properties:\n\n*   `info` — An **object** that contains the following properties:\n    *   `name` — A **string** value that contains the collection's name.\n    *   `schema` — A **string** that contains a URL to the collection's schema. For example, the `https://schema.getpostman.com/collection/v1` URL.\n*   `item` — An **object** that contains the HTTP request and response information.\n    *   `request` — An **object** that contains the collection's request information. For a complete list of values, refer to the `definitions.request` entry in the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json). If you pass an empty object for this value, the system defaults to an untitled GET request.\n\n**Note:**\n\n*   For a complete list of available property values for this endpoint, use the following references available in the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json):\n    *   `info` object — Use the `definitions.info` entry.\n    *   `item` object — Use the `definitions.items` entry.\n*   For all other possible values, refer to the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json)."
+              },
+              "response": []
+            },
+            {
+              "name": "Get room details",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/rooms/6586cb031f430bf18438cb8d",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "rooms",
+                    "6586cb031f430bf18438cb8d"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_key",
+                      "value": "{{accessKey}}",
+                      "description": "Optional. A collection's read-only access key. Using this query parameter does not require an API key to call the endpoint.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Gets information about a collection. For a complete list of this endpoint's possible values, use the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json)."
+              },
+              "response": []
+            },
+            {
+              "name": "Delete room",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlLocal}}/api/v0/admin/rooms/65969b65e1ec7e6ec1d32bb7",
+                  "host": [
+                    "{{baseUrlLocal}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "rooms",
+                    "65969b65e1ec7e6ec1d32bb7"
+                  ]
+                },
+                "description": "Deletes a collection."
+              },
+              "response": []
+            },
+            {
+              "name": "Get all rooms",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/rooms?page=1&size=10",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "rooms"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Optional. A workspace ID."
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Gets all of your [collections](https://www.getpostman.com/docs/collections). The response includes all of your subscribed collections."
+              },
+              "response": []
+            }
+          ],
+          "description": "The `/collections` endpoints let you manage your [collections](https://learning.postman.com/docs/sending-requests/intro-to-collections/)."
+        },
+        {
+          "name": "Booking",
+          "item": [
+            {
+              "name": "Get booking details",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/booking/6591734ad50e86bcce294b08",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "booking",
+                    "6591734ad50e86bcce294b08"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_key",
+                      "value": "{{accessKey}}",
+                      "description": "Optional. A collection's read-only access key. Using this query parameter does not require an API key to call the endpoint.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Gets information about a collection. For a complete list of this endpoint's possible values, use the [collection.json schema file](https://schema.postman.com/json/collection/v2.1.0/collection.json)."
+              },
+              "response": []
+            },
+            {
+              "name": "Delete booking",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/booking/6586c3e8a806ff5ff4b91c71",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "booking",
+                    "6586c3e8a806ff5ff4b91c71"
+                  ]
+                },
+                "description": "Deletes a collection."
+              },
+              "response": []
+            },
+            {
+              "name": "Get all booking",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/booking?page=1&size=10",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "booking"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Optional. A workspace ID."
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Gets all of your [collections](https://www.getpostman.com/docs/collections). The response includes all of your subscribed collections."
+              },
+              "response": []
+            }
+          ],
+          "description": "The `/collections` endpoints let you manage your [collections](https://learning.postman.com/docs/sending-requests/intro-to-collections/)."
+        },
+        {
+          "name": "Room facility",
+          "item": [
+            {
+              "name": "create",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"test2\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/room-facilities",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "room-facilities"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "get all",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/room-facilities",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "room-facilities"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "details",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/room-facilities/6596c316a97d4df2f140e117",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "room-facilities",
+                    "6596c316a97d4df2f140e117"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/room-facilities/6596c316a97d4df2f140e117",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "room-facilities",
+                    "6596c316a97d4df2f140e117"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\":\"test updated\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/room-facilities/6596c316a97d4df2f140e117",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "room-facilities",
+                    "6596c316a97d4df2f140e117"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Ads",
+          "item": [
+            {
+              "name": "create",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"room\": \"65969b4ee1ec7e6ec1d32bb3\",\n    \"discount\": 100,\n    \"isActive\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/ads",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "ads"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "get all",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/ads",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "ads"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "details",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/ads/659aa3354d59c5ec4639faa0",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "ads",
+                    "659aa3354d59c5ec4639faa0"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/ads/659aa3194d59c5ec4639fa95",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "ads",
+                    "659aa3194d59c5ec4639fa95"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"isActive\": false,\n    \"discount\": 200\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/ads/659aa3354d59c5ec4639faa0",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "ads",
+                    "659aa3354d59c5ec4639faa0"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "dashboard",
+          "item": [
+            {
+              "name": "chart",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrlDev}}/api/v0/admin/dashboard",
+                  "host": [
+                    "{{baseUrlDev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v0",
+                    "admin",
+                    "dashboard"
+                  ]
+                },
+                "description": "Gets all of your [collections](https://www.getpostman.com/docs/collections). The response includes all of your subscribed collections."
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrlDev",
+      "value": "https://upskilling-egypt.com:3000"
+    },
+    {
+      "key": "baseUrlLocal",
+      "value": "https://upskilling-egypt.com:3000"
+    },
+    {
+      "key": "token",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NWExNGIxYTI4M2I1NmY1NjgyMTMyNGYiLCJyb2xlIjoiYWRtaW4iLCJ2ZXJpZmllZCI6ZmFsc2UsImlhdCI6MTcwNTcwNTI2MiwiZXhwIjoxNzA2OTE0ODYyfQ.KWZ3S3zIQxbQQbH8Kk_TUtRcXv2de0bENESb8xY6lS0"
+    }
+  ]
+}
