@@ -72,7 +72,7 @@ export function StripePaymentForm({
     }
 
     // Create payment method
-    const { error, paymentMethod } = await stripe.createPaymentMethod({
+    const { error, paymentMethod: _paymentMethod } = await stripe.createPaymentMethod({
       type: "card",
       card: cardElement,
     });

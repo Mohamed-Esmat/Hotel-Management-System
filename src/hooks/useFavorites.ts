@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { favoritesApi } from "@/features/favorites/api/favoritesApi";
 import { toast } from "sonner";
+import type { Room } from "@/types";
 
 export function useFavorites() {
   const queryClient = useQueryClient();
@@ -11,8 +12,12 @@ export function useFavorites() {
     queryFn: () => favoritesApi.getFavoriteRooms(),
   });
 
-  const favoriteRooms = favoritesData?.data?.favoriteRooms?.[0]?.rooms || [];
-  const favoriteRoomIds = favoriteRooms.map((room) => room._id);
+  // Get user's favorite rooms - Handle different possible API response structures
+  const favoriteRooms: Room[] = (favoritesData?.data as any)?.favoriteRooms?.[0]?.rooms ||
+                               (favoritesData?.data as any)?.rooms ||
+                               (favoritesData?.data as any) ||
+                               [];
+  const favoriteRoomIds = favoriteRooms.map((room: Room) => room._id);
 
   // Add to favorites mutation
   const addToFavoritesMutation = useMutation({

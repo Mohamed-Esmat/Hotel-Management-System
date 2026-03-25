@@ -55,7 +55,7 @@ export default function BookingPaymentPage() {
 
   // Bank transfer payment mutation
   const bankTransferMutation = useMutation({
-    mutationFn: async (data: { file: File; bankName: string; senderName: string }) => {
+    mutationFn: async (_data: { file: File; bankName: string; senderName: string }) => {
       // In a real app, you'd upload the file and then create the payment
       // For now, we'll simulate with a dummy token
       const dummyToken = "tok_bankTransfer_" + Date.now();

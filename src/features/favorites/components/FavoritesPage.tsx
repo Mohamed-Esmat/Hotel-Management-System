@@ -4,12 +4,13 @@ import { Heart, Trash2, Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PropertyCard } from "@/features/rooms/components/PropertyCard";
 import { useFavorites } from "@/hooks/useFavorites";
+import type { Room } from "@/types";
 
 export default function FavoritesPage() {
   const [selectedRooms, setSelectedRooms] = useState<string[]>([]);
 
   // Use the favorites hook
-  const { favoriteRooms, isLoading, toggleFavorite, isFavorite } = useFavorites();
+  const { favoriteRooms, isLoading, toggleFavorite } = useFavorites();
 
   const handleFavoriteToggle = (roomId: string) => {
     toggleFavorite(roomId);
@@ -34,7 +35,7 @@ export default function FavoritesPage() {
     if (selectedRooms.length === favoriteRooms.length) {
       setSelectedRooms([]);
     } else {
-      setSelectedRooms(favoriteRooms.map(room => room._id));
+      setSelectedRooms(favoriteRooms.map((room: Room) => room._id));
     }
   };
 
@@ -119,7 +120,7 @@ export default function FavoritesPage() {
           <>
             {/* Favorites Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {favoriteRooms.map((room) => (
+              {favoriteRooms.map((room: Room) => (
                 <div key={room._id} className="relative">
                   {/* Selection Heart - Enhanced for mobile */}
                   <div className="absolute top-3 sm:top-4 left-3 sm:left-4 z-10">
