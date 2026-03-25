@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Calendar, Minus, Plus, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Calendar,
+  Minus,
+  Plus,
+  Star,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { PropertyCard } from "./PropertyCard";
@@ -8,6 +15,8 @@ import { roomsApi } from "../api/roomsApi";
 import { adsApi } from "@/features/ads/api/adsApi";
 import { useFavorites } from "@/hooks/useFavorites";
 import type { Ad } from "@/types";
+
+import FamilyImg from "@/assets/happy-family-bg.png";
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -20,10 +29,11 @@ export default function HomePage() {
   const { toggleFavorite, isFavorite } = useFavorites();
 
   // Fetch available rooms for popular section (need 5 for featured layout)
-  const { data: availableRoomsData, isLoading: availableRoomsLoading } = useQuery({
-    queryKey: ["rooms", "available", "popular"],
-    queryFn: () => roomsApi.getAvailableRooms({ page: 1, size: 5 }),
-  });
+  const { data: availableRoomsData, isLoading: availableRoomsLoading } =
+    useQuery({
+      queryKey: ["rooms", "available", "popular"],
+      queryFn: () => roomsApi.getAvailableRooms({ page: 1, size: 5 }),
+    });
 
   // Fetch rooms for houses section
   const { data: housesData, isLoading: housesLoading } = useQuery({
@@ -49,10 +59,18 @@ export default function HomePage() {
   const ads = adsData?.data?.ads || [];
 
   // Filter and prepare data with safety checks
-  const displayPopularRooms = popularRooms.slice(0, 5).filter(room => room && room._id);
-  const displayHousesRooms = housesRooms.slice(0, 4).filter(room => room && room._id);
-  const displayHotelsRooms = hotelsRooms.slice(0, 4).filter(room => room && room._id);
-  const displayAds = ads.slice(0, 4).filter(ad => ad && ad.room && ad.room._id);
+  const displayPopularRooms = popularRooms
+    .slice(0, 5)
+    .filter((room) => room && room._id);
+  const displayHousesRooms = housesRooms
+    .slice(0, 4)
+    .filter((room) => room && room._id);
+  const displayHotelsRooms = hotelsRooms
+    .slice(0, 4)
+    .filter((room) => room && room._id);
+  const displayAds = ads
+    .slice(0, 4)
+    .filter((ad) => ad && ad.room && ad.room._id);
 
   const handleSearch = () => {
     navigate(`/rooms?capacity=${capacity}`);
@@ -74,21 +92,27 @@ export default function HomePage() {
           {/* Left Content */}
           <div className="flex-1 max-w-md text-center lg:text-left order-2 lg:order-1">
             <h1 className="text-2xl sm:text-3xl lg:text-[42px] font-semibold text-[#152C5B] leading-[1.2] mb-4">
-              Forget Busy Work,<br />
+              Forget Busy Work,
+              <br />
               Start Next Vacation
             </h1>
             <p className="text-[#B0B0B0] text-sm sm:text-base mb-6 lg:mb-8 leading-relaxed max-w-sm mx-auto lg:mx-0">
-              We provide what you need to enjoy your holiday with family. Time to make another memorable moments.
+              We provide what you need to enjoy your holiday with family. Time
+              to make another memorable moments.
             </p>
 
             {/* Booking Widget */}
             <div className="max-w-[280px] mx-auto lg:mx-0">
-              <h3 className="text-[#152C5B] font-medium text-base mb-3">Start Booking</h3>
+              <h3 className="text-[#152C5B] font-medium text-base mb-3">
+                Start Booking
+              </h3>
 
               <div className="space-y-3">
                 {/* Pick a Date */}
                 <div>
-                  <label className="text-[#B0B0B0] text-sm mb-1.5 block">Pick a Date</label>
+                  <label className="text-[#B0B0B0] text-sm mb-1.5 block">
+                    Pick a Date
+                  </label>
                   <div className="flex items-center gap-3">
                     <button
                       onClick={() => setShowDatePicker(!showDatePicker)}
@@ -97,7 +121,9 @@ export default function HomePage() {
                       <Calendar className="h-5 w-5 text-[#3252DF]" />
                     </button>
                     <div className="flex items-center text-sm">
-                      <span className="text-[#152C5B] font-medium">{checkIn}</span>
+                      <span className="text-[#152C5B] font-medium">
+                        {checkIn}
+                      </span>
                       <span className="text-[#B0B0B0] mx-2">—</span>
                       <span className="text-[#B0B0B0]">{checkOut}</span>
                     </div>
@@ -106,7 +132,9 @@ export default function HomePage() {
 
                 {/* Capacity */}
                 <div>
-                  <label className="text-[#B0B0B0] text-sm mb-1.5 block">Capacity</label>
+                  <label className="text-[#B0B0B0] text-sm mb-1.5 block">
+                    Capacity
+                  </label>
                   <div className="flex items-center gap-3">
                     <button
                       onClick={decreaseCapacity}
@@ -115,7 +143,7 @@ export default function HomePage() {
                       <Minus className="h-4 w-4 text-[#E74C3C]" />
                     </button>
                     <span className="text-[#152C5B] font-medium text-sm min-w-[80px]">
-                      {capacity} person{capacity > 1 ? 's' : ''}
+                      {capacity} person{capacity > 1 ? "s" : ""}
                     </span>
                     <button
                       onClick={increaseCapacity}
@@ -151,10 +179,14 @@ export default function HomePage() {
 
               {/* Decorative Labels - Hidden on mobile */}
               <div className="hidden sm:block absolute top-8 -left-4 bg-white rounded-full px-4 py-1.5 shadow-lg">
-                <span className="text-[#152C5B] font-medium text-xs">🏠 just chill</span>
+                <span className="text-[#152C5B] font-medium text-xs">
+                  🏠 just chill
+                </span>
               </div>
               <div className="hidden sm:block absolute bottom-16 -right-2 bg-white rounded-full px-4 py-1.5 shadow-lg">
-                <span className="text-[#152C5B] font-medium text-xs">👨‍👩‍👧‍👦 with family</span>
+                <span className="text-[#152C5B] font-medium text-xs">
+                  👨‍👩‍👧‍👦 with family
+                </span>
               </div>
 
               {/* Decorative dots pattern - Hidden on mobile */}
@@ -193,7 +225,10 @@ export default function HomePage() {
               <div className="w-full lg:w-[361px] h-[300px] lg:h-[460px] bg-gray-100 animate-pulse rounded-2xl lg:flex-shrink-0" />
               <div className="flex-1 grid grid-cols-2 gap-3 lg:gap-6">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="h-[140px] lg:h-[217px] bg-gray-100 animate-pulse rounded-2xl" />
+                  <div
+                    key={i}
+                    className="h-[140px] lg:h-[217px] bg-gray-100 animate-pulse rounded-2xl"
+                  />
                 ))}
               </div>
             </div>
@@ -237,15 +272,16 @@ export default function HomePage() {
             <h2 className="text-xl sm:text-2xl font-semibold text-[#152C5B] mb-2">
               Houses with beauty backyard
             </h2>
-            <p className="text-[#B0B0B0]">
-              Relax and enjoy nature
-            </p>
+            <p className="text-[#B0B0B0]">Relax and enjoy nature</p>
           </div>
 
           {housesLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-[200px] sm:h-[220px] bg-gray-100 animate-pulse rounded-2xl" />
+                <div
+                  key={i}
+                  className="h-[200px] sm:h-[220px] bg-gray-100 animate-pulse rounded-2xl"
+                />
               ))}
             </div>
           ) : (
@@ -272,15 +308,16 @@ export default function HomePage() {
             <h2 className="text-xl sm:text-2xl font-semibold text-[#152C5B] mb-2">
               Hotels with large living room
             </h2>
-            <p className="text-[#B0B0B0]">
-              Spacious and comfortable
-            </p>
+            <p className="text-[#B0B0B0]">Spacious and comfortable</p>
           </div>
 
           {hotelsLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-[200px] sm:h-[220px] bg-gray-100 animate-pulse rounded-2xl" />
+                <div
+                  key={i}
+                  className="h-[200px] sm:h-[220px] bg-gray-100 animate-pulse rounded-2xl"
+                />
               ))}
             </div>
           ) : (
@@ -306,15 +343,16 @@ export default function HomePage() {
             <h2 className="text-xl sm:text-2xl font-semibold text-[#152C5B] mb-2">
               Ads
             </h2>
-            <p className="text-[#B0B0B0]">
-              Special offers just for you
-            </p>
+            <p className="text-[#B0B0B0]">Special offers just for you</p>
           </div>
 
           {adsLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-[200px] sm:h-[220px] bg-gray-100 animate-pulse rounded-2xl" />
+                <div
+                  key={i}
+                  className="h-[200px] sm:h-[220px] bg-gray-100 animate-pulse rounded-2xl"
+                />
               ))}
             </div>
           ) : (
@@ -346,7 +384,7 @@ export default function HomePage() {
               {/* Main image */}
               <div className="relative w-[280px] sm:w-[320px] lg:w-[300px] xl:w-[400px] h-[350px] sm:h-[400px] lg:h-[400px] xl:h-[500px] rounded-2xl overflow-hidden mx-auto lg:mx-0">
                 <img
-                  src="/src/assets/happy-family-bg.png"
+                  src={FamilyImg}
                   alt="Happy family"
                   className="w-full h-full object-cover"
                 />
@@ -355,7 +393,7 @@ export default function HomePage() {
               {/* Small circular avatar at bottom - Hidden on mobile */}
               <div className="hidden lg:block absolute -bottom-6 right-8 xl:right-12 w-[80px] xl:w-[100px] h-[80px] xl:h-[100px] rounded-full overflow-hidden border-4 border-white shadow-lg">
                 <img
-                  src="/src/assets/happy-family-bg.png"
+                  src={FamilyImg}
                   alt="Family preview"
                   className="w-full h-full object-cover object-top"
                 />
@@ -380,7 +418,8 @@ export default function HomePage() {
 
               {/* Testimonial text */}
               <p className="text-[#152C5B] text-base sm:text-lg leading-relaxed mb-4 max-w-sm mx-auto lg:mx-0">
-                What a great trip with my family and I should try again next time soon ...
+                What a great trip with my family and I should try again next
+                time soon ...
               </p>
 
               {/* Author */}
@@ -423,9 +462,30 @@ export default function HomePage() {
             <div className="text-center sm:text-left">
               <h3 className="text-lg font-semibold mb-4">For Beginners</h3>
               <ul className="space-y-2 lg:space-y-3 text-[#B0B0B0]">
-                <li><a href="#" className="hover:text-white transition-colors text-sm lg:text-base">New account</a></li>
-                <li><a href="#" className="hover:text-white transition-colors text-sm lg:text-base">Start booking a room</a></li>
-                <li><a href="#" className="hover:text-white transition-colors text-sm lg:text-base">Use payments</a></li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-white transition-colors text-sm lg:text-base"
+                  >
+                    New account
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-white transition-colors text-sm lg:text-base"
+                  >
+                    Start booking a room
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-white transition-colors text-sm lg:text-base"
+                  >
+                    Use payments
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -433,9 +493,30 @@ export default function HomePage() {
             <div className="text-center sm:text-left">
               <h3 className="text-lg font-semibold mb-4">Explore Us</h3>
               <ul className="space-y-2 lg:space-y-3 text-[#B0B0B0]">
-                <li><a href="#" className="hover:text-white transition-colors text-sm lg:text-base">Our career</a></li>
-                <li><a href="#" className="hover:text-white transition-colors text-sm lg:text-base">Privacy</a></li>
-                <li><a href="#" className="hover:text-white transition-colors text-sm lg:text-base">Terms & Conditions</a></li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-white transition-colors text-sm lg:text-base"
+                  >
+                    Our career
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-white transition-colors text-sm lg:text-base"
+                  >
+                    Privacy
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-white transition-colors text-sm lg:text-base"
+                  >
+                    Terms & Conditions
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -443,9 +524,25 @@ export default function HomePage() {
             <div className="text-center sm:text-left">
               <h3 className="text-lg font-semibold mb-4">Connect Us</h3>
               <ul className="space-y-2 lg:space-y-3 text-[#B0B0B0]">
-                <li><a href="mailto:support@staycation.id" className="hover:text-white transition-colors text-sm lg:text-base">support@staycation.id</a></li>
-                <li><a href="tel:021-2208-1996" className="hover:text-white transition-colors text-sm lg:text-base">021 - 2208 - 1996</a></li>
-                <li className="hover:text-white transition-colors text-sm lg:text-base">Staycation, Kemang, Jakarta</li>
+                <li>
+                  <a
+                    href="mailto:support@staycation.id"
+                    className="hover:text-white transition-colors text-sm lg:text-base"
+                  >
+                    support@staycation.id
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="tel:021-2208-1996"
+                    className="hover:text-white transition-colors text-sm lg:text-base"
+                  >
+                    021 - 2208 - 1996
+                  </a>
+                </li>
+                <li className="hover:text-white transition-colors text-sm lg:text-base">
+                  Staycation, Kemang, Jakarta
+                </li>
               </ul>
             </div>
           </div>
